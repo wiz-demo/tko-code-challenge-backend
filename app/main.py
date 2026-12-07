@@ -57,16 +57,6 @@ async def get_all_prompts():
     return prompts
 
 
-@app.get("/api/execute")
-async def execute_command(command: str | None = None):
-    process = subprocess.Popen(
-        command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    stdout = process.stdout.read().decode()
-    stderr = process.stderr.read().decode()
-
-    return {"stdout": stdout, "stderr": stderr}
-
-
 @app.post("/api/import_prompts")
 async def import_prompts(prompt_data: YAMLPrompts):
     try:
