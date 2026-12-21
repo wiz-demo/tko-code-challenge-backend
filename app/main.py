@@ -57,14 +57,8 @@ async def get_all_prompts():
     return prompts
 
 
-@app.get("/api/execute")
-async def execute_command(command: str | None = None):
-    process = subprocess.Popen(
-        command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    stdout = process.stdout.read().decode()
-    stderr = process.stderr.read().decode()
-
-    return {"stdout": stdout, "stderr": stderr}
+# /api/execute endpoint removed: arbitrary shell command execution via HTTP is
+# a critical command-injection vulnerability and must not be exposed.
 
 
 @app.post("/api/import_prompts")
